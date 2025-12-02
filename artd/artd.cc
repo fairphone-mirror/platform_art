@@ -1938,6 +1938,7 @@ void Artd::AddPerfConfigFlags(PriorityClass priority_class,
         .Add(priority_class <= PriorityClass::BACKGROUND ? "--set-task-profile=Dex2OatBackground" :
                                                            "--set-task-profile=Dex2OatBootComplete")
         .Add("--set-priority=background");
+    art_exec_args.Add("--compile-individually");
   }
 
   dex2oat_args.AddRuntimeIfNonEmpty("-Xms%s", props_->GetOrEmpty("dalvik.vm.dex2oat-Xms"))
@@ -1945,8 +1946,8 @@ void Artd::AddPerfConfigFlags(PriorityClass priority_class,
 
   // Enable compiling dex files in isolation on low ram devices.
   // It takes longer but reduces the memory footprint.
-  dex2oat_args.AddIf(props_->GetBool("ro.config.low_ram", /*default_value=*/false),
-                     "--compile-individually");
+  // dex2oat_args.AddIf(props_->GetBool("ro.config.low_ram", /*default_value=*/false),
+  //                   "--compile-individually");
 
   for (const std::string& flag :
        Tokenize(props_->GetOrEmpty("dalvik.vm.dex2oat-flags"), /*delimiters=*/" ")) {
